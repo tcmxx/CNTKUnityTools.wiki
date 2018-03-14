@@ -4,7 +4,39 @@ Here is the original paper of PPO: https://arxiv.org/pdf/1707.06347.pdf
 
 The implementation here is somehow based on the Unity ML Agent's python implementation. https://github.com/Unity-Technologies/ml-agents
 
+## Algorithm 1 PPO, Actor-Critic Style
+### input and output
+The input of PPO neural network should be the states.
 
+The output of a PPO actor neural network will be a distribution of policy's actions. For example, if the action is discrete, the output can be the probabilities of each action; if the action is continuous, the output can be the mean and variance of a normal distribution.
+
+The action to take will be sampled based on the output distribution.
+
+The output of a PPO critic neural network will be the value of each state.
+ 
+### training data
+The training data is from the PPO agent playing the game. Those data needs to be collected at each step
+* state
+* action taken sample from the output distribution of output from actor network
+* the probability of the action taken based on the output distribution of output from actor network
+* output value from critic network
+* reward obtained after the action is taken
+After end of each game, some other data will be calculated based on the recorded data:
+* advantage: (equation image)
+* target value = advantage + recorded value
+## Loss Function:
+L = L_policy + L_value + L_entropy
+* L_value = (target value - value from NN)^2
+* entropy: See the table on: https://en.wikipedia.org/wiki/Differential_entropy
+* L_policy: See equation 7 and 6 on: https://arxiv.org/pdf/1707.06347.pdf . Note that the old probability is the recorded probability. The new probability if the current probability of the recorded action(this is a little different from Unity's implementation).
+
+```python
+for iteration=1, 2, . . . do:
+  for actor=1, 2, . . . , N do:
+    Run policy in environment for T timesteps or until the end of game
+    Compute advantage estimates A_1, . . . , A_T
+  Optimize loss: L, with K epochs and minibatch size M ≤ NT and update the policy.
+```
 
 ## Usage:
 1. Define your environment and implement the interface IRLEnvironment.
@@ -36,7 +68,8 @@ trainer = new TrainerPPOSimple(model, LearnerDefs.AdamLearner(learningRate), buf
         if (reset)
         {
             environment.Reset();
-            // if certain number of episodes' data is collected, start the train
+            // If certain number of episodes' data is collected, start the train
+            // Ideally only one episode of run is needed and instead multiply agent will run in parallel to get more data.
             if (episodesThisTrain >= episodeToRunForEachTrain)
             {
                 //train with all collected data.
