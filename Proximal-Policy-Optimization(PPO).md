@@ -22,7 +22,7 @@ The training data is from the PPO agent playing the game. Those data needs to be
 * output value from critic network
 * reward obtained after the action is taken
 After end of each game, some other data will be calculated based on the recorded data:
-* advantage: (equation image)
+* advantage: ![advantage equation](https://github.com/tcmxx/CNTKUnityTools/blob/master/Docs/Images/advantage-equation.png)
 * target value = advantage + recorded value
 ### Loss Function:
 L = L_policy + L_value + L_entropy
