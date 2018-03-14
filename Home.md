@@ -3,4 +3,4 @@ Here you will find useful information about this toolset including tutorials on 
 
 * [Universal Style Transfer](https://github.com/tcmxx/CNTKUnityTools/wiki/Universal-Style-Transfer)
 * Reinforcement Learning
-  * [PPO](https://github.com/tcmxx/CNTKUnityTools/wiki/Proximal-Policy-Optimization(PPO))
+  * [PPO](https://github.com/tcmxx/CNTKUnityTools/blob/master/DeepLearningToolsForUnity/Assets/UnityCNTK/Tools/ReinforcementLearning/PPO/readme.md)
