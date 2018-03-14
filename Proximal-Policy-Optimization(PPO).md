@@ -2,7 +2,9 @@
 ## Overview
 Here is the original paper of PPO: https://arxiv.org/pdf/1707.06347.pdf
 
-The implementation here is based on the Unity ML Agent's python implementation. https://github.com/Unity-Technologies/ml-agents
+The implementation here is somehow based on the Unity ML Agent's python implementation. https://github.com/Unity-Technologies/ml-agents
+
+
 
 ## Usage:
 1. Define your environment and implement the interface IRLEnvironment.
@@ -26,7 +28,7 @@ trainer = new TrainerPPOSimple(model, LearnerDefs.AdamLearner(learningRate), buf
 - The `buffersize` is the capacity of the buffer that records the data used in the trainer. It should be at least maxPossibleStepOfEachGame*numOfGamesToRunBeforeEachTrain. 
 - The `maxStepHorizon` is the max steps of each game before calculate the discounted advantage. One game is to be end when this is reached.
 
-5. Run the steps
+5. Run the steps every loop until the game agent is winning the game. 
 ```csharp
         trainer.Step(environment);//step the environment using the trainer.
         bool reset = trainer.Record(environment);//record the information after the step, and return whether should reset the environment.
@@ -41,6 +43,7 @@ trainer = new TrainerPPOSimple(model, LearnerDefs.AdamLearner(learningRate), buf
                 //the trainer will randomize the data's order and train using all of them with a minibatch size
                 //and this process will be done for iterationForEachTrain times.
                 trainer.TrainAllData(minibatch, iterationForEachTrain);
+                print("Training Loss:" + trainer.LastLoss); //print the loss
                 //clear the data
                 trainer.ClearData();
                 episodesThisTrain = 0;
