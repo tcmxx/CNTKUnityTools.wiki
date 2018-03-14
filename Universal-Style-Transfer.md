@@ -21,7 +21,7 @@ Coloring is the inverse of Whitening.
 UST does whitening on content image's feature maps and color the whitened feature maps with the style image's transform matrices. The new feature map then transfered. The new feature map will be linearly blended with the original content feature map, and then decoded to a output image using the decoder.
 ### Multi-level Stylization
 Universal Style Transfer does the encoding-whitening/coloring-decoding multiple times with different depth of VGG encoder to achieve a better looking result. See the figure below:
-
+![style transfer pipeline](https://github.com/tcmxx/CNTKUnityTools/blob/master/Docs/Images/UST-pipeline.png)
 
 ## Usage:
 
