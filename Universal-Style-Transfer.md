@@ -24,4 +24,34 @@ Universal Style Transfer does the encoding-whitening/coloring-decoding multiple 
 ![style transfer pipeline](https://github.com/tcmxx/CNTKUnityTools/blob/master/Docs/Images/UST-pipeline.png)
 
 ## Usage:
-
+```csharp
+            //create the model. the styleTransferModelData.bytes is the binary files provided that contains all needed pretrained data of the network.
+            var styleTransferModel = new UniversalStyleTransferModel(CNTK.DeviceDescriptor.GPUDevice(0), styleTransferModelData.bytes);
+            //build it with specified dimentions
+            styleTransferModel.CreateModelWithDimensions(contentSize, styleSize);
+            
+            // Get the raw data of content and style imagefrom the Unity Texture2D object using helper functions.
+            var tempContentTexture = Images.GetReadableTextureFromUnreadable(contentTexture);
+            byte[] contentBytes = tempContentTexture.GetRGB24FromTexture2D(contentResize);
+           
+            var tempStyleTexture = Images.GetReadableTextureFromUnreadable(styleTexture);
+            byte[] styleBytes = tempStyleTexture.GetRGB24FromTexture2D(styleResize);
+            //destroy the tempeary texture if you want.
+            DestroyImmediate(tempStyleTexture);
+            DestroyImmediate(tempContentTexture);
+           
+            //specify the which passes to run and what are the parameters in each pass
+            //PassIndex 1 means transfer with the VGG deepest level.
+            var styleTransferParams = new List<UniversalStyleTransferModel.ParameterSet>();
+            for (int i = 0; i < 5; ++i)
+            {
+                styleTransferParams.Insert(0, new UniversalStyleTransferModel.ParameterSet((UniversalStyleTransferModel.PassIndex)i));
+            }
+            //execute the transfer and get the result image data
+            byte[] result = styleTransferModel.TransferStyle(contentBytes, styleBytes, styleTransferParams.ToArray());
+            //put it on a new texture
+            Texture2D tex = new Texture2D(contentResize.x, contentResize.y, TextureFormat.RGB24, false);
+            tex.LoadRawTextureData(result);
+            tex.Apply();
+            });
+```
