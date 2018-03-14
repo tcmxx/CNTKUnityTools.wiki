@@ -27,7 +27,7 @@ After end of each game, some other data will be calculated based on the recorded
 ### Loss Function:
 L = L_policy + L_value + L_entropy
 * L_value = (target value - value from NN)^2
-* entropy: See the table on: https://en.wikipedia.org/wiki/Differential_entropy
+* entropy: For normal distribution: ![entropy for normal distribution](https://wikimedia.org/api/rest_v1/media/math/render/svg/5c47c048d3fbf311a0b8af942f44f02908bec393)
 * L_policy: See equation 7 and 6 on: https://arxiv.org/pdf/1707.06347.pdf . Note that the old probability is the recorded probability. The new probability if the current probability of the recorded action(this is a little different from Unity's implementation).
 ### pseudo code
 ```python
