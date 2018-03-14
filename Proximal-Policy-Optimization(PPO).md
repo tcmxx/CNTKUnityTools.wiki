@@ -24,12 +24,12 @@ The training data is from the PPO agent playing the game. Those data needs to be
 After end of each game, some other data will be calculated based on the recorded data:
 * advantage: (equation image)
 * target value = advantage + recorded value
-## Loss Function:
+### Loss Function:
 L = L_policy + L_value + L_entropy
 * L_value = (target value - value from NN)^2
 * entropy: See the table on: https://en.wikipedia.org/wiki/Differential_entropy
 * L_policy: See equation 7 and 6 on: https://arxiv.org/pdf/1707.06347.pdf . Note that the old probability is the recorded probability. The new probability if the current probability of the recorded action(this is a little different from Unity's implementation).
-
+### pseudo code
 ```python
 for iteration=1, 2, . . . do:
   for actor=1, 2, . . . , N do:
